@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Счётчик</title>
+  <style>
+    body {
+      background-color: gray;
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 150px;
+      transition: 0.3s;
+    }
+    #counter {
+      font-size: 80px;
+      margin-bottom: 50px;
+    }
+    button {
+      font-size: 20px;
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #plus { background-color: rgb(0, 135, 0); }
+    #minus { background-color: rgb(255, 0, 0); }
+    #reset { background-color: lightgray; }
+  </style>
+</head>
+<body>
+  <div id="counter">00:00</div>
+  <div>
+    <button id="minus">Speed -</button>
+    <button id="reset">Reset</button>
+    <button id="plus">Speed +</button>
+  </div>
+
+  <script>
+    const counter = document.getElementById('counter');
+    const plus = document.getElementById('plus');
+    const minus = document.getElementById('minus');
+    const reset = document.getElementById('reset');
+
+    let seconds = 0;
+    let speed = 1000; 
+    let timer = null;
+
+    function formatTime(sec) {
+      let m = Math.floor(sec / 60);
+      let s = sec % 60;
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        seconds++;
+        counter.textContent = formatTime(seconds);
+      }, speed);
+    }
+
+    plus.addEventListener('click', () => {
+      document.body.style.backgroundColor = 'lightgreen';
+      counter.style.color = 'lightcoral';
+      if (speed > 200) speed -= 200; 
+      startTimer();
+    });
+
+    minus.addEventListener('click', () => {
+      document.body.style.backgroundColor = 'lightcoral';
+      counter.style.color = 'lightgreen';
+      speed += 200; 
+      startTimer();
+    });
+
+    reset.addEventListener('click', () => {
+      document.body.style.backgroundColor = 'gray';
+      counter.style.color = 'black';
+      seconds = 0;
+      counter.textContent = "00:00";
+      speed = 1000;
+      startTimer();
+    });
+
+    startTimer();
+  </script>
+</body>
+</html>
